@@ -1,0 +1,561 @@
+/* 1. RESET BASE: Toglie i margini predefiniti del browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Un colore di sfondo grigio chiarissimo */
+    background-color: #f8f8f8; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 2. STILE DELLA BARRA IN ALTO */
+.barra-superiore {
+    /* Crea la sfumatura dal beige chiaro al bianco (dall'alto verso il basso) */
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 30px 50px;
+}
+
+/* 2. STILE DELLA BARRA IN ALTO */
+.barra-superiore {
+    /* Crea la sfumatura dal beige chiaro al bianco (dall'alto verso il basso) */
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 30px 50px;
+}
+
+/* 3. STILE DEL MENU */
+.barra-superiore ul {
+    list-style-type: none; /* Toglie i pallini dell'elenco */
+    display: flex; /* Mette gli elementi in riga */
+    justify-content: flex-end; /* Spinge tutto verso destra */
+    gap: 30px; /* Spazio tra una parola e l'altra */
+}
+
+.voce-tendina {
+    position: relative; /* Serve per fare da "ancora" al menu che si aprirà sotto */
+}
+
+/* 2. La scatola segreta (il sottomenu) */
+.barra-superiore ul .sottomenu {
+    display: none; /* NASCOSTO DI BASE! La magia è qui */
+    position: absolute; /* Lo fa fluttuare sopra al resto del sito */
+    top: 100%; /* Lo posiziona esattamente sotto la scritta "Piazza" */
+    left: -20px; /* Lo sposta un pelino a sinistra per centrarlo meglio */
+    background-color: #ffffff; /* Sfondo bianco pulito */
+    min-width: 180px; /* Larghezza della scatola */
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1); /* Aggiunge un'ombra elegante */
+    border-radius: 10px; /* Arrotonda gli angoli */
+    padding: 10px 0;
+    z-index: 100; /* Assicura che stia SEMPRE in primo piano, sopra l'acquerello */
+}
+
+/* 3. Il trucco: mostra il menu quando passi il mouse su "Piazza" */
+.barra-superiore ul .voce-tendina:hover .sottomenu {
+    display: block; 
+}
+
+/* 4. Come sono fatte le singole voci (Catania, Palermo, ecc.) */
+.sottomenu li {
+    display: block; /* Mette le parole una in colonna sotto l'altra */
+    margin: 0;
+}
+
+.sottomenu a {
+    font-size: 18px; /* Un po' più piccolo delle scritte principali */
+    color: #333333;
+    padding: 12px 20px;
+    display: block; /* Rende cliccabile tutta la riga, non solo la parola */
+    transition: background-color 0.3s ease;
+}
+
+.sottomenu a:hover {
+    background-color: #ecd4b4; /* Si colora di beige! */
+    color: #000000;
+}
+
+.barra-superiore a {
+    text-decoration: none; /* Toglie la fastidiosa sottolineatura blu */
+    color: #000000; /* Colore del testo nero */
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px; /* Distanzia leggermente le lettere */
+}
+
+/* 4. STILE DEL CONTENUTO PRINCIPALE E DELL'IMMAGINE */
+.contenuto-principale {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    flex: 1;                 
+    padding: 0; /* 1. ABBIAMO TOLTO IL PADDING: via i cuscini bianchi! */
+    overflow: hidden; /* Nasconde eventuali pezzettini di foto che escono dallo schermo */
+}
+
+.contenuto-principale img {
+    width: 100%;  /* 2. L'immagine deve essere larga quanto tutto lo schermo */
+    height: 100%; /* 3. L'immagine deve essere alta quanto tutto lo spazio a disposizione */
+    object-fit: cover; /* 4. LA MAGIA: fa espandere la foto in modo che riempia tutto lo spazio senza deformarsi, nascondendo i bordi netti! */
+    object-position: center; /* Assicura che la chiesa rimanga sempre ben centrata */
+}
+
+nav ul {
+    list-style: none;      /* Toglie i pallini neri */
+    display: flex;         /* Mette le voci in orizzontale */
+    justify-content: flex-end; /* Sposta il menu a destra */
+    gap: 25px;             /* Crea spazio tra Home, Piazza, ecc. */
+    margin: 0;
+    padding: 15px;
+}
+
+nav ul li a {
+    text-decoration: none; /* LA RIGA MAGICA: toglie la sottolineatura */
+    color: #4a3b2a;        /* Un marrone scuro che sta bene con l'acquerello */
+    font-size: 18px;
+    font-weight: 600;      /* Rende il testo un po' più spesso */
+    transition: 0.3s;      /* Rende il cambio colore fluido */
+}
+
+nav ul li a:hover {
+    color: #d4a373;        /* Colore sabbia quando ci passi sopra */
+}
+
+
+/* 5. STILE DELLA BARRA IN BASSO */
+.barra-inferiore {
+    height: 60px; /* Regola l'altezza della sbarra a tuo piacimento */
+    width: 100%; /* La fa estendere per tutta la larghezza */
+    /* Crea la sfumatura dal bianco al beige (verso il basso) */
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), #ecd4b4); 
+}
+/* --- STILE DELLA MAPPA E DELLE COORDINATE --- */
+
+/* Contenitore principale */
+.contenuto-info {
+    display: flex;
+    flex-direction: column; /* Mette l'immagine sopra e il testo sotto */
+    align-items: center; /* Centra tutto perfettamente a metà pagina */
+    padding: 60px 20px;
+    background-color: #ffffff; /* Sfondo bianco pulito */
+}
+
+/* Grandezza dell'immagine della mappa */
+.immagine-mappa {
+    max-width: 90%; /* Occupa quasi tutto lo schermo ma lascia un po' di bordo */
+    height: auto;
+    margin-bottom: 50px; /* Crea un bello spazio tra la mappa e le scritte sotto */
+}
+
+/* Stile dell'elenco delle coordinate */
+.lista-coordinate {
+    text-align: center; /* Centra tutte le scritte come nel tuo disegno */
+}
+
+/* Spazio tra un blocco di città e l'altro */
+.luogo {
+    margin-bottom: 30px; 
+}
+
+/* Stile del Titolo della Piazza (es. Piazza Duomo - Catania) */
+.luogo h2 {
+    font-size: 26px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 5px; /* Distanza tra il titolo e le coordinate sotto */
+    letter-spacing: 1px;
+}
+
+/* Stile del testo con i numeri delle coordinate */
+.luogo p {
+    font-size: 20px;
+    color: #333333; /* Un grigio scurissimo per renderlo elegante */
+}
+
+/* --- STILE DELLA MAPPA NELLA PAGINA INFO --- */
+.sezione-mappa {
+    display: flex;
+    flex-direction: column; /* Impila mappa e testo uno sopra l'altro */
+    align-items: center; /* Centra tutto */
+    padding: 60px 20px; /* Spazio bianco sopra e sotto */
+    background-color: #ffffff; /* Sfondo bianco come richiesto */
+}
+
+.immagine-mappa {
+    max-width: 80%; /* Fa in modo che la mappa sia bella grande ma con un po' di bordo */
+    height: auto;
+    margin-bottom: 50px; /* Spazio tra la mappa e i testi */
+}
+
+.lista-coordinate {
+    text-align: center; /* Centra tutto il testo delle coordinate */
+}
+
+.luogo {
+    margin-bottom: 30px; /* Spazio tra una città e l'altra */
+}
+
+.luogo h2 {
+    font-size: 26px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 5px; 
+    letter-spacing: 1px;
+}
+
+.luogo p {
+    font-size: 20px;
+    color: #333333; 
+}
+/* --- STILE DEI PERCORSI CONSIGLIATI --- */
+
+.sezione-percorsi {
+    background-color: #ffffff; /* Sfondo bianco della pagina */
+    padding: 0px 80px 80px 80px; /* Spazio ai lati e in basso */
+}
+
+.titolo-percorsi {
+    font-size: 26px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+/* Il grande riquadro beige */
+.box-percorsi {
+    background-color: #ecd4b4; /* Riprende il beige sfumato del tuo sito */
+    border-radius: 20px; /* Crea gli angoli arrotondati morbidi */
+    padding: 40px; /* Spazio interno, stacca il testo dai bordi del box */
+}
+
+/* Spazio tra un percorso e l'altro */
+.percorso-citta {
+    margin-bottom: 30px;
+}
+
+/* Rimuove lo spazio extra sotto l'ultima città per mantenere il box bilanciato */
+.percorso-citta:last-child {
+    margin-bottom: 0;
+}
+
+/* I titoli con i numeri (es. 1. Piazza...) */
+.percorso-citta h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+/* I pallini dell'elenco */
+.percorso-citta ul {
+    padding-left: 20px; /* Spinge i pallini un po' verso destra */
+}
+
+/* Il testo descrittivo */
+.percorso-citta li {
+    font-size: 18px;
+    color: #000000;
+    margin-bottom: 10px;
+    line-height: 1.5; /* Mette un po' di spazio tra le righe per leggere meglio */
+}
+
+/* --- STILE DELLE STRUTTURE DA VISITARE --- */
+
+.sezione-strutture {
+    background-color: #ffffff; /* Mantiene lo sfondo bianco pulito */
+    padding: 30px 80px 80px 80px; /* Si allinea con i bordi della sezione precedente */
+}
+
+.titolo-strutture {
+    font-size: 26px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+/* Spazio tra un blocco di città e l'altro */
+.struttura-citta {
+    margin-bottom: 30px;
+}
+
+/* I titoli numerati (es. 1. Nei dintorni di...) */
+.struttura-citta h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+
+/* Sposta i pallini un po' in dentro */
+.struttura-citta ul {
+    padding-left: 120px 120px 80px 120px;
+}
+
+/* Formattazione delle voci dell'elenco */
+.struttura-citta li {
+    font-size: 18px;
+    color: #000000;
+    margin-bottom: 10px;
+    line-height: 1.5; /* Crea respiro tra le righe di testo */
+}
+
+.sezione-social {
+    background-color: #ffffff;
+    /* PADDING: alto destra basso sinistra */
+    /* Ho messo 80px come primo valore per spingere tutto molto più in giù, staccandolo dalla griglia */
+    padding: 80px 80px 60px 80px; 
+}
+
+.sezione-social h3 {
+    font-size: 24px; /* Ho ingrandito leggermente anche il testo per bilanciarlo con le icone grandi */
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 25px; /* Più spazio tra il testo e le icone stesse */
+}
+
+/* Mette le icone in riga */
+.icone-social {
+    display: flex;
+    gap: 20px; /* Ho aumentato un pochino anche lo spazio tra un'icona e l'altra */
+    align-items: center;
+}
+
+/* Grandezza delle icone */
+.icone-social img {
+    width: 65px;  /* ICONE PIÙ GRANDI! Prima era 45px */
+    height: 65px; /* ICONE PIÙ GRANDI! Prima era 45px */
+    object-fit: cover;
+    border-radius: 12px; /* Ho ammorbidito gli angoli in proporzione alla nuova grandezza */
+    
+    transition: transform 0.3s ease; 
+}
+
+/* L'EFFETTO MAGICO AL PASSAGGIO DEL MOUSE */
+.icone-social img:hover {
+    transform: scale(1.15); 
+}
+
+
+/* Il contenitore di tutta la pagina */
+.pagina-info-completa {
+    padding: 80px;
+    background-color: #f8f8f8; /* Mantiene il grigio continuo */
+    display: flex;
+    flex-direction: column;
+    gap: 80px; /* Crea un bello spazio netto tra il testo e i social */
+}
+
+/* --- STILE DEL TESTO --- */
+.blocco-testo-info {
+    max-width: 1000px; /* Evita che il testo diventi una riga infinita */
+}
+
+.blocco-testo-info h2 {
+    font-size: 26px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 30px;
+}
+
+.blocco-testo-info p {
+    font-size: 22px;
+    color: #000000;
+    line-height: 1.6; /* Spazio tra le righe per leggere senza fatica */
+    margin-bottom: 25px; /* Spazio tra un paragrafo e l'altro */
+}
+
+/* --- STILE DEI SOCIAL NELLA PAGINA INFO --- */
+.blocco-social-info h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+/* 1. Per Tablet e schermi medi (sotto i 1024px) */
+@media (max-width: 1024px) {
+    .sezione-mappa, .sezione-percorsi, .sezione-strutture, .sezione-social {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    
+    .immagine-mappa {
+        max-width: 95%; /* La mappa occupa più spazio */
+    }
+}
+
+/* 2. Per Smartphone (schermi sotto i 600px) */
+@media (max-width: 600px) {
+    /* Menu di navigazione */
+    .barra-superiore {
+        padding: 20px;
+    }
+
+@media (max-width: 768px) {
+    
+    /* 1. BARRA SUPERIORE: Mantiene le voci affiancate */
+    .barra-superiore {
+        padding: 0 15px; /* Riduciamo lo spazio ai lati per far stare tutto */
+        height: 80px;    /* La abbassiamo un po' per il mobile */
+        justify-content: center; /* Centriamo tutto il gruppo menu */
+    }
+
+    .barra-superiore ul {
+        flex-direction: row !important; /* FORZA le voci a stare una di fianco all'altra */
+        gap: 15px;  /* Riduciamo lo spazio tra le parole per non farle uscire dallo schermo */
+        justify-content: center;
+    }
+
+    .barra-superiore a {
+        font-size: 16px; /* Rimpiccioliamo il testo altrimenti non entra in larghezza */
+    }
+
+    /* 2. CONTENUTO PRINCIPALE (HERO) */
+    .contenuto-principale {
+        height: calc(100vh - 80px); /* Si adatta alla nuova altezza della barra */
+    }
+
+    /* 3. SEZIONE CARD "COSE DA NON PERDERE" (Questo va bene uno sotto l'altro) */
+    .sezione-non-perdere {
+        padding: 40px 15px;
+    }
+    
+    .card-da-non-perdere {
+        padding: 20px;
+    }
+
+    .foto-panoramica {
+        height: 180px;
+    }
+}
+
+    /* Il sottomenu deve essere una colonna, non una riga! */
+.sottomenu {
+    display: none;         /* Nascondi di base */
+    position: absolute; 
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 160px;
+    padding: 10px 0;
+    list-style: none;      /* Toglie i pallini se sono tornati */
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1000;
+    flex-direction: column; /* FORZA LA COLONNA */
+}
+
+/* Assicurati che le voci dentro il sottomenu NON siano flex */
+.sottomenu li {
+    display: block !important; 
+    width: 100%;
+    margin: 0;
+}
+
+.sottomenu li a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 16px;
+    text-align: left;
+    white-space: nowrap; /* Impedisce al testo di andare a capo male */
+}
+/* 1. Il menu principale (Home, Piazza, ecc.) */
+.barra-superiore nav > ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 20px;
+}
+
+/* 2. Nascondi il sottomenu in modo aggressivo all'inizio */
+.sottomenu {
+    display: none !important; /* Forza la sparizione all'avvio */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1000;
+    list-style: none !important;
+    padding: 10px 0;
+    border-radius: 5px;
+    flex-direction: column; /* Mette le città una sotto l'altra */
+}
+
+/* 3. Mostralo solo quando passi il mouse su Piazza */
+.voce-tendina:hover .sottomenu {
+    display: flex !important; /* Torna visibile solo al passaggio */
+}
+
+/* 4. Le singole città */
+.sottomenu li {
+    display: block !important;
+    width: 100%;
+}
+
+.sottomenu li a {
+    color: #333 !important;
+    padding: 10px 20px;
+    display: block;
+    font-size: 16px;
+    text-decoration: none;
+}
+    .barra-superiore ul {
+        justify-content: center; /* Centra il menu */
+        gap: 15px;
+    }
+
+    .barra-superiore a {
+        font-size: 16px; /* Testo più piccolo per non uscire dallo schermo */
+    }
+
+    /* Immagine Hero e Mappa */
+    .immagine-mappa {
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+
+    /* Testi e Sezioni */
+    .sezione-mappa, .sezione-percorsi, .sezione-strutture, .sezione-social {
+        padding: 40px 20px; /* Margini minimi sui lati */
+    }
+
+    .luogo h2, .titolo-percorsi, .titolo-strutture {
+        font-size: 22px; /* Titoli proporzionati allo schermo piccolo */
+    }
+
+    /* Il box beige dei percorsi */
+    .box-percorsi {
+        padding: 20px; /* Meno spazio interno per lasciare più spazio al testo */
+    }
+
+    .percorso-citta h3, .struttura-citta h3 {
+        font-size: 19px;
+    }
+
+    /* Liste puntate (Strutture e Percorsi) */
+    .percorso-citta ul, .struttura-citta ul {
+        padding-left: 20px !important; /* Reset del padding enorme che avevi */
+    }
+
+    /* Icone Social */
+    .sezione-social {
+        text-align: center;
+    }
+
+    .icone-social {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .icone-social img {
+        width: 45px; /* Icone più piccole per il pollice */
+        height: 45px;
+    }
+}

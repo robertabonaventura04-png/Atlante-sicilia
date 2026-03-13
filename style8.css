@@ -1,0 +1,375 @@
+/* =========================================
+   1. RESET E IMPOSTAZIONI BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f8f8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. BARRA SUPERIORE E MENU
+   ========================================= */
+.barra-superiore {
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 30px 50px;
+}
+
+.barra-superiore ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+}
+
+.barra-superiore a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Menu a tendina */
+/* Menu a tendina */
+.voce-tendina {
+    position: relative;
+}
+
+/* ECCO LA CORREZIONE: Abbiamo aggiunto ".barra-superiore ul" per renderlo il comando più forte di tutti! */
+.barra-superiore ul .sottomenu {
+    display: none; /* Ora questo "nascondi" vince su tutto! */
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+/* menu quando il cursore passa sopra */
+.barra-superiore ul .voce-tendina:hover .sottomenu {
+    display: block; 
+}
+
+/* Stile per non far mettere in riga le voci del sottomenu */
+.barra-superiore ul .sottomenu li {
+    display: block;
+    margin: 0;
+}
+
+.barra-superiore ul .sottomenu a {
+    font-size: 18px;
+    color: #333333;
+    padding: 12px 20px;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.barra-superiore ul .sottomenu a:hover {
+    background-color: #ecd4b4;
+    color: #000000;
+}
+/* =========================================
+   3. CONTENUTO PRINCIPALE (IMMAGINE HERO)
+   ========================================= */
+/* 1. RESET FONDAMENTALE - Rimuove ogni spazio bianco ai bordi del browser */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    overflow-x: hidden; /* Evita fastidiosi scorrimenti laterali */
+}
+
+/* 2. BARRA SUPERIORE - Deve avere un'altezza fissa per il calcolo */
+.barra-superiore {
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 20px 50px; /* Ridotto leggermente per eleganza */
+    height: 104px;      /* Altezza fissa dichiarata */
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* 3. CONTENUTO PRINCIPALE (HERO) - La magia del calcolo */
+.contenuto-principale {
+    width: 100vw;       /* Prende tutta la larghezza visibile */
+    height: calc(100vh - 104px); /* Tutta l'altezza meno la barra superiore */
+    margin: 0;
+    padding: 0;
+    overflow: hidden;   /* Taglia via eventuali sbavature dell'immagine */
+    display: block;     /* Evita spazi vuoti sotto l'immagine */
+}
+
+.contenuto-principale img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;    /* Riempie lo schermo senza deformarsi */
+    object-position: center; /* Mantiene il centro della foto sempre visibile */
+    display: block;
+}
+
+.barra-superiore {
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 0 50px; /* Spazio ai lati */
+    height: 104px;    /* Altezza che abbiamo stabilito per il calcolo hero */
+    display: flex;    /* Attiva Flexbox */
+    justify-content: flex-end; /* SPINGE TUTTO IL CONTENUTO A DESTRA */
+    align-items: center;     /* Centra le voci verticalmente */
+}
+
+/* 2. SISTEMIAMO LA LISTA DEL MENU */
+.barra-superiore ul {
+    list-style-type: none;
+    display: flex;    /* Mette Home, Piazza, ecc. in riga */
+    gap: 30px;        /* Spazio tra le voci */
+    margin: 0;
+    padding: 0;
+}
+
+/* 3. STILE DELLE VOCI DEL MENU */
+.barra-superiore a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.barra-superiore a:hover {
+    color: #4a3b2a; /* Cambio colore al passaggio del mouse */
+}
+
+/* 4. IL SOTTOMENU (Deve rimanere coerente) */
+.voce-tendina {
+    position: relative;
+}
+
+.sottomenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0; /* Lo allinea al bordo destro della voce "Piazza" */
+    background-color: #ffffff;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.voce-tendina:hover .sottomenu {
+    display: block;
+}
+/* =========================================
+   4. SEZIONE "COSE DA NON PERDERE" E CARD
+   ========================================= */
+.sezione-non-perdere {
+    padding: 60px 80px;
+    background-color: #f8f8f8;
+}
+
+.titolo-sezione {
+    font-size: 36px;
+    font-weight: 500;
+    margin-bottom: 50px;
+    color: #000000;
+}
+
+.blocco-citta {
+    margin-bottom: 60px;
+}
+
+.titolo-citta {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    margin-left: 20px;
+    color: #000000;
+}
+
+.card-da-non-perdere {
+    background-color: #ecd4b4;
+    padding: 35px;
+    border-radius: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card-da-non-perdere:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.foto-panoramica {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    transition: transform 0.5s ease;
+}
+
+.card-da-non-perdere:hover .foto-panoramica {
+    transform: scale(1.02);
+}
+
+.contenitore-lista ol {
+    margin-left: 20px;
+}
+
+.contenitore-lista li {
+    font-size: 22px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+/* =========================================
+   5. SEZIONE SOCIAL
+   ========================================= */
+.sezione-social {
+    background-color: #f8f8f8; /* Grigio continuo! */
+    padding: 0px 80px 80px 80px; /* Spinge tutto dentro, staccandolo dal bordo! */
+}
+
+.sezione-social h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+.icone-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icone-social img {
+    width: 55px; /* Grandezza elegante */
+    height: 55px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.icone-social img:hover {
+    transform: scale(1.15);
+}
+
+/**/
+@media (max-width: 1024px) {
+    .sezione-non-perdere {
+        padding: 40px 30px; /* Riduciamo i margini laterali */
+    }
+    
+    .sezione-social {
+        padding: 0 30px 40px 30px;
+    }
+
+    .barra-superiore {
+        padding: 0 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* 1. BARRA SUPERIORE: Mantiene le voci affiancate */
+    .barra-superiore {
+        padding: 0 15px; /* Riduciamo lo spazio ai lati per far stare tutto */
+        height: 80px;    /* La abbassiamo un po' per il mobile */
+        justify-content: center; /* Centriamo tutto il gruppo menu */
+    }
+
+    .barra-superiore ul {
+        flex-direction: row !important; /* FORZA le voci a stare una di fianco all'altra */
+        gap: 15px;  /* Riduciamo lo spazio tra le parole per non farle uscire dallo schermo */
+        justify-content: center;
+    }
+
+    .barra-superiore a {
+        font-size: 16px; /* Rimpiccioliamo il testo altrimenti non entra in larghezza */
+    }
+
+    /* 2. CONTENUTO PRINCIPALE (HERO) */
+    .contenuto-principale {
+        height: calc(100vh - 80px); /* Si adatta alla nuova altezza della barra */
+    }
+
+    /* 3. SEZIONE CARD "COSE DA NON PERDERE" (Questo va bene uno sotto l'altro) */
+    .sezione-non-perdere {
+        padding: 40px 15px;
+    }
+    
+    .card-da-non-perdere {
+        padding: 20px;
+    }
+
+    .foto-panoramica {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* 1. Menu: Lo mettiamo in verticale per farlo stare nello schermo */
+    .barra-superiore {
+        height: auto; /* La barra si allunga se serve */
+        padding: 20px;
+        justify-content: center; /* Centriamo il menu */
+    }
+
+    .barra-superiore ul {
+        flex-direction: column; /* Voci una sotto l'altra */
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+.contenuto-principale {
+        height: 50vh; 
+    }
+
+.sezione-non-perdere {
+        padding: 40px 15px;
+    }
+
+    .titolo-sezione {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .card-da-non-perdere {
+        padding: 20px; /* Riduciamo l'imbottitura della card */
+        border-radius: 20px;
+    }
+
+    .foto-panoramica {
+        height: 180px; /* Foto meno alta per non allungare troppo la card */
+    }
+
+    .contenitore-lista li {
+        font-size: 18px; /* Testo leggermente più piccolo */
+    }
+
+.sezione-social {
+        padding: 0 15px 40px 15px;
+        text-align: center;
+    }
+
+    .icone-social {
+        justify-content: center; /* Icone al centro */
+        flex-wrap: wrap; /* Se sono tante, vanno a capo */
+    }

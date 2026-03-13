@@ -1,0 +1,468 @@
+/* 1. RESET BASE: Toglie i margini predefiniti del browser */
+
+html, body {
+    margin: 0 !important; 
+    padding: 0 !important; 
+    width: 100% !important; 
+    overflow-x: hidden; 
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f8f8; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+nav ul {
+    list-style: none;      /* Toglie i pallini neri */
+    display: flex;         /* Mette le voci in orizzontale */
+    justify-content: flex-end; /* Sposta il menu a destra */
+    gap: 25px;             /* Crea spazio tra Home, Piazza, ecc. */
+    margin: 0;
+    padding: 15px;
+}
+
+nav ul li a {
+    text-decoration: none; /* LA RIGA MAGICA: toglie la sottolineatura */
+    color: #4a3b2a;        /* Un marrone scuro che sta bene con l'acquerello */
+    font-size: 18px;
+    font-weight: 600;      /* Rende il testo un po' più spesso */
+    transition: 0.3s;      /* Rende il cambio colore fluido */
+}
+
+nav ul li a:hover {
+    color: #d4a373;        /* Colore sabbia quando ci passi sopra */
+}
+
+/* 2. STILE DELLA BARRA IN ALTO */
+.barra-superiore {
+    /* Crea la sfumatura dal beige chiaro al bianco (dall'alto verso il basso) */
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 30px 50px;
+}
+
+/* 3. STILE DEL MENU */
+.barra-superiore ul {
+    list-style-type: none; /* Toglie i pallini dell'elenco */
+    display: flex; /* Mette gli elementi in riga */
+    justify-content: flex-end; /* Spinge tutto verso destra */
+    gap: 30px; /* Spazio tra una parola e l'altra */
+}
+
+.voce-tendina {
+    position: relative; /* Serve per fare da "ancora" al menu che si aprirà sotto */
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f9ff;
+    margin: 0;
+    padding: 20px;
+}
+.intro-section p {
+    margin: 0; /* Evita che il paragrafo spinga fuori i bordi */
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Stile della sezione descrizione (Immagine 2) */
+.intro-section {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    margin-top: 50px; /* Lo sposta verso l'alto sopra l'immagine */
+    position: relative;
+    z-index: 10;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.329);
+    transition: all 0.4s ease; /* Rende il movimento fluido e non a scatti */
+    cursor: pointer;
+}
+
+.intro-section:hover {
+    transform: translateY(-8px); /* Solleva il rettangolo di 8 pixel verso l'alto */
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15); /* Rende l'ombra più profonda e morbida */
+    border-color: #ecd4b4;
+}
+
+.intro-section h1 {
+    color: #000000;
+    font-size: 1.8rem;
+}
+
+
+intro-section h1 {
+    color: #000000;
+    font-size: 2.2rem;
+    margin-top: 0;      /* Rimuove lo spazio vuoto in alto che "taglia" il box */
+    margin-bottom: 20px; /* Spazio preciso verso il paragrafo */
+    transition: transform 0.3s ease; /* Prepariamo l'animazione */
+    transform-origin: left center;   /* Fa ingrandire partendo da sinistra, non dal centro */
+}
+
+/* 3. L'EFFETTO INGRANDIMENTO SOLO AL PASSAGGIO DEL MOUSE */
+.intro-section:hover h1 {
+    transform: scale(1.02); /* Un ingrandimento leggero è più elegante e non spacca il CSS */
+}
+
+/* 4. SISTEMIAMO IL TESTO */
+.intro-section p {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+
+/* 2. La scatola segreta (il sottomenu) */
+.barra-superiore ul .sottomenu {
+    display: none; /* NASCOSTO DI BASE! La magia è qui */
+    position: absolute; /* Lo fa fluttuare sopra al resto del sito */
+    top: 100%; /* Lo posiziona esattamente sotto la scritta "Piazza" */
+    left: -20px; /* Lo sposta un pelino a sinistra per centrarlo meglio */
+    background-color: #ffffff; /* Sfondo bianco pulito */
+    min-width: 180px; /* Larghezza della scatola */
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1); /* Aggiunge un'ombra elegante */
+    border-radius: 10px; /* Arrotonda gli angoli */
+    padding: 10px 0;
+    z-index: 100; /* Assicura che stia SEMPRE in primo piano, sopra l'acquerello */
+}
+
+/* 3. Il trucco: mostra il menu quando passi il mouse su "Piazza" */
+.barra-superiore ul .voce-tendina:hover .sottomenu {
+    display: block; 
+}
+
+/* 4. Come sono fatte le singole voci (Catania, Palermo, ecc.) */
+.sottomenu li {
+    display: block; /* Mette le parole una in colonna sotto l'altra */
+    margin: 0;
+}
+
+.sottomenu a {
+    font-size: 18px; /* Un po' più piccolo delle scritte principali */
+    color: #333333;
+    padding: 12px 20px;
+    display: block; /* Rende cliccabile tutta la riga, non solo la parola */
+    transition: background-color 0.3s ease;
+}
+
+/* 5. Effetto quando passi il mouse sopra la singola città */
+.sottomenu a:hover {
+    background-color: #ecd4b4; /* Si colora di beige! */
+    color: #000000;
+}
+
+.barra-superiore a {
+    text-decoration: none; /* Toglie la fastidiosa sottolineatura blu */
+    color: #000000; /* Colore del testo nero */
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px; /* Distanzia leggermente le lettere */
+}
+.card-piazza {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; 
+     gap: 50px;
+    text-decoration: none; /* Elimina la fastidiosa riga sotto il testo! */
+    color: #000000;
+}
+
+.sezione-panoramiche {
+    padding: 60px 80px;
+    background-color: #f8f8f8; /* Mantiene il colore di sfondo grigio chiaro */
+}
+
+.sezione-panoramiche h2 {
+    font-size: 32px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 40px;
+}
+
+/* Mette gli striscioni uno sotto l'altro in colonna */
+.colonna-panoramiche {
+    display: flex;
+    flex-direction: column; 
+    gap: 50px; /* Grande spazio verticale tra una foto e l'altra */
+}
+
+/* La singola "scatola" intera */
+.card-panoramica {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none; /* Toglie la riga blu del link */
+    color: #000000;
+    width: 100%; /* Si allarga da parte a parte */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effetto di sollevamento al passaggio del mouse */
+.card-panoramica:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* LA FOTO: Il trucco per farla diventare panoramica! */
+.card-panoramica img {
+    width: 100%; /* Larga quanto lo schermo disponibile */
+    height: 300px; /* ALTEZZA FISSA: Schiaccia la foto in un rettangolo basso e largo */
+    object-fit: cover; /* Ritaglia la foto per farla entrare perfettamente senza deformarla */
+    display: block;
+}
+
+/* La striscia beige in basso */
+.barra-testo-panoramica {
+    background-color: #ecd4b4; /* Il tuo colore beige */
+    padding: 15px 30px; /* Spazio per non far toccare il testo ai bordi */
+}
+
+.barra-testo-panoramica p {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* 4. STILE DEL CONTENUTO PRINCIPALE E DELL'IMMAGINE */
+.contenuto-principale {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    flex: 1;                 
+    padding: 0; /* 1. ABBIAMO TOLTO IL PADDING: via i cuscini bianchi! */
+    overflow: hidden; /* Nasconde eventuali pezzettini di foto che escono dallo schermo */
+}
+
+.contenuto-principale img {
+    width: 100%;  /* 2. L'immagine deve essere larga quanto tutto lo schermo */
+    height: 100%; /* 3. L'immagine deve essere alta quanto tutto lo spazio a disposizione */
+    object-fit: cover; /* 4. LA MAGIA: fa espandere la foto in modo che riempia tutto lo spazio senza deformarsi, nascondendo i bordi netti! */
+    object-position: center; /* Assicura che la chiesa rimanga sempre ben centrata */
+}
+/* 5. STILE DELLA BARRA IN BASSO */
+.barra-inferiore {
+    height: 60px; /* Regola l'altezza della sbarra a tuo piacimento */
+    width: 100%; /* La fa estendere per tutta la larghezza */
+    /* Crea la sfumatura dal bianco al beige (verso il basso) */
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), #ecd4b4); 
+}
+
+/*Ora apri il tuo file dello stile (presumo sia **`style.css`**). Vai completamente alla fine di tutto il testo che c'è già e incolla queste nuove regole. Ho scritto dei commenti così puoi capire cosa fa ogni riga:
+
+```css
+/* --- STILE SEZIONE PIAZZE IN PRIMO PIANO --- */
+
+/* Il contenitore di tutta la sezione */
+.piazze-primo-piano {
+    padding: 60px 80px; /* Spazio vuoto sopra, sotto e ai lati per dare respiro */
+    background-color: #f8f8f8; /* Usa lo stesso grigio chiarissimo del tuo sito */
+}
+
+/* Il titolo "Piazze In Primo Piano:" */
+.piazze-primo-piano h2 {
+    font-size: 32px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 40px; /* Distanza tra il titolo e la prima foto */
+}
+
+/* Il contenitore che tiene tutte e 4 le foto */
+.lista-primo-piano {
+    display: flex;
+    flex-direction: column; /* Le mette in colonna, una sotto l'altra */
+    gap: 50px; /* Lo spazio vuoto che separa una foto da quella successiva */
+}
+
+/* La singola "scatola" che contiene la foto + la sbarra beige */
+.card-orizzontale {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Si allarga per prendere tutto lo spazio a disposizione */
+}
+
+/* Stile dell'immagine per farla sembrare un "panorama" */
+.card-orizzontale img {
+    width: 100%;
+    height: 350px; /* Altezza fissa: le fa diventare tutte dei rettangoli uguali! */
+    object-fit: cover; /* Questa è la magia: ritaglia la foto senza schiacciarla o deformarla */
+    display: block;
+}
+
+/* La sbarra colorata sotto la foto */
+.barra-testo {
+    background-color: #ecd4b4; /* Il tuo bellissimo colore beige */
+    padding: 20px 30px; /* Spazio interno per non far toccare il testo ai bordi */
+}
+
+/* Il testo con il pallino */
+.barra-testo p {
+    font-size: 22px;
+    color: #000000;
+    margin: 0; /* Toglie margini strani creati dal browser */
+    font-weight: 500;
+}
+
+/* ICONE*/
+
+
+.sezione-info-sito {
+    background-color: #f8f8f8; /* Mantiene lo sfondo chiaro e pulito */
+    padding: 60px 80px 80px 80px; /* Dà tanto respiro alla sezione */
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Crea uno spazio netto tra la descrizione e i social */
+}
+
+/* --- PARTE 1: IL TESTO --- */
+.blocco-testo-info h2 {
+    font-size: 28px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 25px;
+}
+
+.blocco-testo-info p {
+    font-size: 22px;
+    color: #000000;
+    line-height: 1.6; /* Fa respirare le righe di testo, rendendole facilissime da leggere */
+    max-width: 1000px; /* Evita che il testo diventi una riga lunghissima e faticosa sugli schermi grandi */
+}
+
+/* --- PARTE 2: I SOCIAL --- */
+.blocco-social h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+.icone-social {
+    display: flex;
+    gap: 15px; /* Spazio tra le varie icone */
+    align-items: center;
+}
+
+/* Grandezza e stile delle icone */
+.icone-social img {
+    width: 55px; 
+    height: 55px;
+    object-fit: cover;
+    border-radius: 10px; /* Arrotonda leggermente i bordini delle foto social */
+    transition: transform 0.3s ease; /* Prepara l'animazione */
+}
+
+/* Effetto quando passi il mouse sulle icone */
+.icone-social img:hover {
+    transform: scale(1.15); /* Le fa ingrandire un pochino! */
+}
+
+/* Responsiv*/
+
+@media (max-width: 1024px) {
+    .barra-superiore {
+        padding: 20px 30px;
+    }
+
+    .sezione-panoramiche, .piazze-primo-piano, .sezione-info-sito {
+        padding: 40px 30px; /* Riduciamo i margini laterali */
+    }
+
+    .intro-section {
+        max-width: 90% !important; /* Il box bianco occupa più spazio */
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* 1. BARRA SUPERIORE: Mantiene le voci affiancate */
+    .barra-superiore {
+        padding: 0 15px; /* Riduciamo lo spazio ai lati per far stare tutto */
+        height: 80px;    /* La abbassiamo un po' per il mobile */
+        justify-content: center; /* Centriamo tutto il gruppo menu */
+    }
+
+    .barra-superiore ul {
+        flex-direction: row !important; /* FORZA le voci a stare una di fianco all'altra */
+        gap: 15px;  /* Riduciamo lo spazio tra le parole per non farle uscire dallo schermo */
+        justify-content: center;
+    }
+
+    .barra-superiore a {
+        font-size: 16px; /* Rimpiccioliamo il testo altrimenti non entra in larghezza */
+    }
+
+    /* 2. CONTENUTO PRINCIPALE (HERO) */
+    .contenuto-principale {
+        height: calc(100vh - 80px); /* Si adatta alla nuova altezza della barra */
+    }
+
+    /* 3. SEZIONE CARD "COSE DA NON PERDERE" (Questo va bene uno sotto l'altro) */
+    .sezione-non-perdere {
+        padding: 40px 15px;
+    }
+    
+    .card-da-non-perdere {
+        padding: 20px;
+    }
+
+    .foto-panoramica {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* 1. Menu: Lo trasformiamo in colonna per non farlo uscire dallo schermo */
+    .barra-superiore ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 10px 0;
+    }
+
+    .barra-superiore {
+        height: auto; /* Permettiamo alla barra di allungarsi se il menu va a capo */
+        padding: 20px;
+        justify-content: center;
+    }
+}
+.contenuto-principale {
+        height: 50vh; 
+    }
+
+    .intro-section h1 {
+        font-size: 1.6rem;
+    }
+
+    .intro-section p, .blocco-testo-info p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* 4. Box delle Piazze: Togliamo le altezze fisse esagerate */
+    .card-panoramica img, .card-orizzontale img {
+        height: 200px; /* Più basso su mobile */
+    }
+
+    .sezione-panoramiche, .piazze-primo-piano, .sezione-info-sito {
+        padding: 30px 15px; /* Margini minimi per sfruttare lo spazio */
+    }
+.icone-social {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .icone-social img {
+        width: 45px;
+        height: 45px;
+    }

@@ -1,0 +1,233 @@
+/* 1. RESET BASE: Toglie i margini predefiniti del browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Un colore di sfondo grigio chiarissimo */
+    background-color: #f8f8f8; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 2. STILE DELLA BARRA IN ALTO */
+.barra-superiore {
+    /* Crea la sfumatura dal beige chiaro al bianco (dall'alto verso il basso) */
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 30px 50px;
+}
+
+/* 3. STILE DEL MENU */
+.barra-superiore ul {
+    list-style-type: none; /* Toglie i pallini dell'elenco */
+    display: flex; /* Mette gli elementi in riga */
+    justify-content: flex-end; /* Spinge tutto verso destra */
+    gap: 30px; /* Spazio tra una parola e l'altra */
+}
+
+.voce-tendina {
+    position: relative; /* Serve per fare da "ancora" al menu che si aprirà sotto */
+}
+
+/* 2. La scatola segreta (il sottomenu) */
+.barra-superiore ul .sottomenu {
+    display: none; /* NASCOSTO DI BASE! La magia è qui */
+    position: absolute; /* Lo fa fluttuare sopra al resto del sito */
+    top: 100%; /* Lo posiziona esattamente sotto la scritta "Piazza" */
+    left: -20px; /* Lo sposta un pelino a sinistra per centrarlo meglio */
+    background-color: #ffffff; /* Sfondo bianco pulito */
+    min-width: 180px; /* Larghezza della scatola */
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1); /* Aggiunge un'ombra elegante */
+    border-radius: 10px; /* Arrotonda gli angoli */
+    padding: 10px 0;
+    z-index: 100; /* Assicura che stia SEMPRE in primo piano, sopra l'acquerello */
+}
+
+/* 3. Il trucco: mostra il menu quando passi il mouse su "Piazza" */
+.barra-superiore ul .voce-tendina:hover .sottomenu {
+    display: block; 
+}
+
+/* 4. Come sono fatte le singole voci (Catania, Palermo, ecc.) */
+.sottomenu li {
+    display: block; /* Mette le parole una in colonna sotto l'altra */
+    margin: 0;
+}
+
+.sottomenu a {
+    font-size: 18px; /* Un po' più piccolo delle scritte principali */
+    color: #333333;
+    padding: 12px 20px;
+    display: block; /* Rende cliccabile tutta la riga, non solo la parola */
+    transition: background-color 0.3s ease;
+}
+
+/* 5. Effetto quando passi il mouse sopra la singola città */
+.sottomenu a:hover {
+    background-color: #ecd4b4; /* Si colora di beige! */
+    color: #000000;
+}
+
+.barra-superiore a {
+    text-decoration: none; /* Toglie la fastidiosa sottolineatura blu */
+    color: #000000; /* Colore del testo nero */
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px; /* Distanzia leggermente le lettere */
+}
+
+
+/* 4. STILE DEL CONTENUTO PRINCIPALE E DELL'IMMAGINE */
+.contenuto-principale {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    flex: 1;                 
+    padding: 0; /* 1. ABBIAMO TOLTO IL PADDING: via i cuscini bianchi! */
+    overflow: hidden; /* Nasconde eventuali pezzettini di foto che escono dallo schermo */
+}
+
+.contenuto-principale img {
+    width: 100%;  /* 2. L'immagine deve essere larga quanto tutto lo schermo */
+    height: 100%; /* 3. L'immagine deve essere alta quanto tutto lo spazio a disposizione */
+    object-fit: cover; /* 4. LA MAGIA: fa espandere la foto in modo che riempia tutto lo spazio senza deformarsi, nascondendo i bordi netti! */
+    object-position: center; /* Assicura che la chiesa rimanga sempre ben centrata */
+}
+/* --- STILE DELLA PAGINA DELLA SINGOLA PIAZZA (Es. Catania) --- */
+
+.contenuto-piazza {
+    padding: 80px; /* Spazio bianco intorno a tutta la scheda */
+    display: flex;
+    justify-content: center; /* Mette la scheda bella centrata nello schermo */
+}
+
+/* Il contenitore che unisce foto e testo */
+.scheda-citta {
+    display: flex; /* Mette i due blocchi in riga, uno di fianco all'altro */
+    max-width: 1600pxpx; /* Non la fa diventare troppo larga sugli schermi giganti */
+    width: 100%;
+}
+
+/* --- LA PARTE SINISTRA (FOTO) --- */
+.scheda-immagine {
+    flex: 1; /* Prende esattamente metà dello spazio */
+}
+
+.scheda-immagine img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ritaglia l'immagine in modo perfetto senza deformarla */
+    display: block;
+}
+
+/* --- LA PARTE DESTRA (TESTO BEIGE) --- */
+.scheda-testo {
+    flex: 1; /* Prende l'altra metà dello spazio */
+    background-color: #ecd4b4; /* Il tuo colore beige! */
+    padding: 60px; /* Lo spazio per non far appiccicare il testo ai bordi */
+    
+    /* LA MAGIA DEI BORDI ARROTONDATI (Alto-Sinistra, Alto-Destra, Basso-Destra, Basso-Sinistra) */
+    /* Mettiamo zero a sinistra per tenerlo attaccato alla foto, e 40px a destra! */
+    border-radius: 0 40px 40px 0; 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra il testo verticalmente nel riquadro */
+}
+
+.scheda-testo h2 {
+    font-size: 36px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.scheda-testo p {
+    font-size: 22px;
+    color: #000000;
+    line-height: 1.5; /* Dà aria tra una riga e l'altra per leggere meglio */
+}
+
+.contenitore-pulsante {
+    text-align: center; 
+    margin: 80px 0; /* Lascia un bel po' di spazio vuoto sopra e sotto il bottone */
+}
+
+/* Il bottone vero e proprio */
+.pulsante-home {
+    display: inline-block; /* Permette al link di avere dimensioni solide come un rettangolo */
+    background-color: #ecd4b4; /* Il tuo amato colore beige */
+    color: #000000; /* Testo nero */
+    text-decoration: none; /* NIENTE riga blu sotto! */
+    font-size: 26px; /* Grandezza del testo */
+    padding: 30px 60px; /* Crea il rettangolo: 30px di respiro sopra/sotto, 60px a destra/sinistra */
+    
+    /* Prepara una piccola animazione fluida */
+    transition: transform 0.3s ease, background-color 0.3s ease; 
+}
+
+
+
+/* 7. STILE DELLA SEZIONE SOCIAL */
+.sezione-social {
+    background-color: #ffffff; /* Sfondo bianco come il resto */
+    /* Padding: alto(0) destra(80px) basso(60px) sinistra(80px) */
+    /* Usiamo 80px ai lati per tenerlo allineato con le piazze! */
+    padding: 0 80px 60px 80px; 
+}
+
+.sezione-social h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 20px; /* Spazio tra la scritta e le icone */
+}
+
+/* Mette le icone in riga */
+.icone-social {
+    display: flex;
+    gap: 15px; /* Spazio tra un'icona e l'altra */
+    align-items: center;
+}
+
+/* 7. STILE DELLA SEZIONE SOCIAL */
+.sezione-social {
+    background-color: #ffffff;
+    /* PADDING: alto destra basso sinistra */
+    /* Ho messo 80px come primo valore per spingere tutto molto più in giù, staccandolo dalla griglia */
+    padding: 80px 80px 60px 80px; 
+}
+
+.sezione-social h3 {
+    font-size: 24px; /* Ho ingrandito leggermente anche il testo per bilanciarlo con le icone grandi */
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 25px; /* Più spazio tra il testo e le icone stesse */
+}
+
+/* Mette le icone in riga */
+.icone-social {
+    display: flex;
+    gap: 20px; /* Ho aumentato un pochino anche lo spazio tra un'icona e l'altra */
+    align-items: center;
+}
+
+/* Grandezza delle icone */
+.icone-social img {
+    width: 65px;  /* ICONE PIÙ GRANDI! Prima era 45px */
+    height: 65px; /* ICONE PIÙ GRANDI! Prima era 45px */
+    object-fit: cover;
+    border-radius: 12px; /* Ho ammorbidito gli angoli in proporzione alla nuova grandezza */
+    
+    transition: transform 0.3s ease; 
+}
+
+/* L'EFFETTO MAGICO AL PASSAGGIO DEL MOUSE */
+.icone-social img:hover {
+    transform: scale(1.15); 
+}

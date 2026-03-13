@@ -1,0 +1,319 @@
+/* 1. RESET BASE: Toglie i margini predefiniti del browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f8f8; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 2. STILE DELLA BARRA IN ALTO */
+.barra-superiore {
+    background: linear-gradient(to bottom, #ecd4b4, #ffffff);
+    padding: 30px 50px;
+}
+
+.barra-superiore a {
+    text-decoration: none; 
+    color: #000000; 
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* 3. STILE DEL MENU E DELLA TENDINA */
+.barra-superiore ul {
+    list-style-type: none; 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 30px; 
+}
+
+.voce-tendina {
+    position: relative; 
+}
+
+.barra-superiore ul .sottomenu {
+    display: none; 
+    position: absolute; 
+    top: 100%; 
+    left: -20px; 
+    background-color: #ffffff; 
+    min-width: 180px; 
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1); 
+    border-radius: 10px; 
+    padding: 10px 0;
+    z-index: 100; 
+    flex-direction: column; /* Assicura che la tendina scenda in verticale */
+}
+
+
+.barra-superiore ul .voce-tendina:hover .sottomenu {
+    display: block; 
+}
+
+.sottomenu li {
+    display: block; 
+    margin: 0;
+}
+
+.sottomenu a {
+    font-size: 18px; 
+    color: #333333;
+    padding: 12px 20px;
+    display: block; 
+    transition: background-color 0.3s ease;
+}
+
+.sottomenu a:hover {
+    background-color: #ecd4b4; 
+    color: #000000;
+}
+
+.contenuto-principale {
+    display: flex;
+    justify-content: center; 
+    align-items: center;    
+    flex: 1;                
+    padding: 0; /* Via i cuscini bianchi! */
+    overflow: hidden; 
+}
+
+.contenuto-principale img {
+    width: 100%;  /* 2. L'immagine deve essere larga quanto tutto lo schermo */
+    height: 100%; /* 3. L'immagine deve essere alta quanto tutto lo spazio a disposizione */
+    object-fit: cover; /* 4. LA MAGIA: fa espandere la foto in modo che riempia tutto lo spazio senza deformarsi, nascondendo i bordi netti! */
+    object-position: center; /* Assicura che la chiesa rimanga sempre ben centrata */
+}
+
+/* 4. STILE SEZIONE DETTAGLIO (PRIMA IMMAGINE OVALE) */
+.sezione-dettaglio-ovale {
+    background-color: #f8f8f8; 
+    padding: 80px; 
+    display: flex;
+    justify-content: center;
+}
+
+.contenitore-dettaglio {
+    display: flex;
+    align-items: center; 
+    gap: 60px; 
+    max-width: 1200px;
+    width: 100%;
+}
+
+.card-piazza {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.testo-dettaglio {
+    flex: 1; 
+}
+
+.testo-dettaglio h2 {
+    font-size: 40px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.testo-dettaglio p {
+    font-size: 22px;
+    color: #000000;
+    line-height: 1.6; 
+}
+
+.testo-dettaglio strong {
+    font-weight: bold;
+}
+
+.immagine-dettaglio {
+    flex: 1; 
+    display: flex;
+    justify-content: center; 
+}
+
+.immagine-dettaglio img {
+    width: 100%;
+    max-width: 450px; 
+    height: 550px; 
+    object-fit: cover; 
+    border-radius: 50%; 
+    border: 15px solid #ecd4b4; 
+}
+
+
+/* 5. STILE SECONDA IMMAGINE OVALE (TESTO A DESTRA E DOPPIO BORDO) */
+.testo-dettaglio-destra {
+    flex: 1; 
+    text-align: right; 
+}
+
+.testo-dettaglio-destra p {
+    font-size: 22px;
+    color: #000000;
+    line-height: 1.6;
+}
+
+.immagine-dettaglio-doppio {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.immagine-dettaglio-doppio img {
+    width: 400px; 
+    height: 550px; 
+    object-fit: cover;
+    border-radius: 50%; 
+    box-shadow: 0 0 0 15px #ecd4b4; 
+    margin: 20px; 
+    display: block;
+}
+
+
+/* 6. STILE DELLA SEZIONE SOCIAL */
+.sezione-social {
+    padding: 60px 80px 80px 80px; 
+    background-color: #f8f8f8; 
+}
+
+/* QUI MANCAVA IL PUNTINO! L'ho aggiunto io: .blocco-social */
+.blocco-social h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #000000;
+}
+
+.icone-social img {
+    width: 55px;
+    height: 55px; 
+    object-fit: cover;
+    border-radius: 10px; 
+    transition: transform 0.3s ease; 
+}
+/* Effetto quando passi il mouse sulle icone */
+.icone-social img:hover {
+    transform: scale(1.15); /* Le fa ingrandire un pochino! */
+}
+
+/**/
+@media (max-width: 1024px) {
+    .sezione-dettaglio-ovale {
+        padding: 40px; /* Riduciamo lo spazio ai bordi */
+    }
+
+    .contenitore-dettaglio {
+        gap: 30px; /* Stringiamo lo spazio tra testo e immagine */
+    }
+
+    .testo-dettaglio h2 {
+        font-size: 32px; /* Titoli leggermente più piccoli */
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* 1. BARRA SUPERIORE: Mantiene le voci affiancate */
+    .barra-superiore {
+        padding: 0 15px; /* Riduciamo lo spazio ai lati per far stare tutto */
+        height: 80px;    /* La abbassiamo un po' per il mobile */
+        justify-content: center; /* Centriamo tutto il gruppo menu */
+    }
+
+    .barra-superiore ul {
+        flex-direction: row !important; /* FORZA le voci a stare una di fianco all'altra */
+        gap: 15px;  /* Riduciamo lo spazio tra le parole per non farle uscire dallo schermo */
+        justify-content: center;
+    }
+
+    .barra-superiore a {
+        font-size: 16px; /* Rimpiccioliamo il testo altrimenti non entra in larghezza */
+    }
+
+    /* 2. CONTENUTO PRINCIPALE (HERO) */
+    .contenuto-principale {
+        height: calc(100vh - 80px); /* Si adatta alla nuova altezza della barra */
+    }
+
+    /* 3. SEZIONE CARD "COSE DA NON PERDERE" (Questo va bene uno sotto l'altro) */
+    .sezione-non-perdere {
+        padding: 40px 15px;
+    }
+    
+    .card-da-non-perdere {
+        padding: 20px;
+    }
+
+    .foto-panoramica {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    /* Menu: lo mettiamo in colonna centrato */
+    .barra-superiore {
+        padding: 20px;
+    }
+
+    .barra-superiore ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+.contenuto-principale {
+        height: 50vh; 
+    }
+
+.contenitore-dettaglio {
+        flex-direction: column !important; /* Mette l'immagine sotto al testo (o viceversa) */
+        text-align: center; /* Centra tutto il testo */
+        gap: 40px;
+    }
+
+    .testo-dettaglio-destra {
+        text-align: center;
+        order: 1; /* Assicura che il testo appaia sopra l'immagine */
+    }
+
+    .immagine-dettaglio, .immagine-dettaglio-doppio {
+        order: 2; /* L'immagine va sotto il testo */
+    }
+
+.immagine-dettaglio img {
+    .immagine-dettaglio-doppio img {
+        width: 280px; 
+        height: 380px;
+        max-width: 90%; /* Evita che l'immagine "buchi" i bordi del telefono */
+    }
+
+    .testo-dettaglio h2 {
+        font-size: 28px;
+    }
+
+    .testo-dettaglio p, .testo-dettaglio-destra p {
+        font-size: 18px;
+    }
+
+    .sezione-social {
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .icone-social {
+        justify-content: center;
+    }
+}
